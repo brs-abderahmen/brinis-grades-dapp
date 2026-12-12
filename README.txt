@@ -17,7 +17,21 @@ or by hand, one terminal per node:
     python node.py --actor dean          -> http://localhost:5005   Dr. Hichem Mansouri (dean)
 Restart a single node:  .\start_network.ps1 registrar
 
-Deploy online (public https address for every node)
+Cloud deployment on Render (runs all the time, without my PC)
+    Repository: https://github.com/brs-abderahmen/brinis-grades-dapp   Blueprint: render.yaml (5 free web services)
+    teacher     https://brinis-grades-teacher-br1w.onrender.com
+    sami        https://brinis-grades-sami-br1w.onrender.com
+    abderahmen  https://brinis-grades-abderahmen-br1w.onrender.com
+    registrar   https://brinis-grades-registrar-br1w.onrender.com
+    dean        https://brinis-grades-dean-br1w.onrender.com
+    Each service runs node.py for one actor. NODE_URL_TEMPLATE gives the address of the other nodes.
+    The private keys are committed only encrypted (keys_sealed/, AES-256); KEY_PASSPHRASE is set as a secret
+    environment variable on Render and each node decrypts only its own key.
+    Free plan: a service sleeps after ~15 min without traffic (first request then takes ~1 min); the nodes
+    ping each other every 4 s, which keeps them awake. No persistent disk: a restarted node copies the chain
+    back from the others.
+
+Temporary public access from my PC (Cloudflare tunnels)
     .\deploy_online.ps1        (needs cloudflared.exe from Cloudflare; no account needed)
     The public addresses are written to public_urls.txt. The tunnels forward to the nodes running on this
     machine, so the nodes must stay on.
