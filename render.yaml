@@ -11,7 +11,7 @@ services:
     healthCheckPath: /api/status
     envVars:
       - key: NODE_URL_TEMPLATE
-        value: https://brinis-grades-{actor}.onrender.com
+        value: https://brinis-grades-{actor}-br1w.onrender.com
       - key: KEY_PASSPHRASE
         sync: false
   - type: web
@@ -24,7 +24,7 @@ services:
     healthCheckPath: /api/status
     envVars:
       - key: NODE_URL_TEMPLATE
-        value: https://brinis-grades-{actor}.onrender.com
+        value: https://brinis-grades-{actor}-br1w.onrender.com
       - key: KEY_PASSPHRASE
         sync: false
   - type: web
@@ -37,7 +37,7 @@ services:
     healthCheckPath: /api/status
     envVars:
       - key: NODE_URL_TEMPLATE
-        value: https://brinis-grades-{actor}.onrender.com
+        value: https://brinis-grades-{actor}-br1w.onrender.com
       - key: KEY_PASSPHRASE
         sync: false
   - type: web
@@ -50,7 +50,7 @@ services:
     healthCheckPath: /api/status
     envVars:
       - key: NODE_URL_TEMPLATE
-        value: https://brinis-grades-{actor}.onrender.com
+        value: https://brinis-grades-{actor}-br1w.onrender.com
       - key: KEY_PASSPHRASE
         sync: false
   - type: web
@@ -63,6 +63,6 @@ services:
     healthCheckPath: /api/status
     envVars:
       - key: NODE_URL_TEMPLATE
-        value: https://brinis-grades-{actor}.onrender.com
+        value: https://brinis-grades-{actor}-br1w.onrender.com
       - key: KEY_PASSPHRASE
         sync: false
