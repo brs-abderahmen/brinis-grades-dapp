@@ -1,0 +1,68 @@
+# Render Blueprint: the 5 nodes of the grades DApp, one web service per actor.
+# Each node finds the others with NODE_URL_TEMPLATE; KEY_PASSPHRASE unlocks only its own private key in keys_sealed/.
+services:
+  - type: web
+    name: brinis-grades-teacher
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py --actor teacher
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_URL_TEMPLATE
+        value: https://brinis-grades-{actor}.onrender.com
+      - key: KEY_PASSPHRASE
+        sync: false
+  - type: web
+    name: brinis-grades-sami
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py --actor sami
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_URL_TEMPLATE
+        value: https://brinis-grades-{actor}.onrender.com
+      - key: KEY_PASSPHRASE
+        sync: false
+  - type: web
+    name: brinis-grades-abderahmen
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py --actor abderahmen
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_URL_TEMPLATE
+        value: https://brinis-grades-{actor}.onrender.com
+      - key: KEY_PASSPHRASE
+        sync: false
+  - type: web
+    name: brinis-grades-registrar
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py --actor registrar
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_URL_TEMPLATE
+        value: https://brinis-grades-{actor}.onrender.com
+      - key: KEY_PASSPHRASE
+        sync: false
+  - type: web
+    name: brinis-grades-dean
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: python node.py --actor dean
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_URL_TEMPLATE
+        value: https://brinis-grades-{actor}.onrender.com
+      - key: KEY_PASSPHRASE
+        sync: false

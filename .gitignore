@@ -1,0 +1,7 @@
+__pycache__/
+data/
+keys/
+tunnels/
+public_urls.txt
+*.docx
+*.pdf
