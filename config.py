@@ -44,7 +44,8 @@ CLOUD = bool(URL_TEMPLATE)
 
 def url_of(actor):
     if CLOUD:
-        return URL_TEMPLATE.format(actor=actor).rstrip("/")
+        # the real address of each service can be given one by one (URL_TEACHER, URL_SAMI, ...)
+        return os.environ.get(f"URL_{actor.upper()}", URL_TEMPLATE.format(actor=actor)).rstrip("/")
     return f"http://{HOST}:{ACTORS[actor]['port']}"
 
 
